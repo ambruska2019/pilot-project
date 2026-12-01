@@ -24,7 +24,7 @@
             margin: 0 auto;
             padding: 40px 20px;
         }
-
+        
         /* Zászlós Nyelvválasztó Menü */
         .lang-container {
             position: absolute;
@@ -208,7 +208,7 @@
             flex-wrap: wrap;
             gap: 8px;
         }
-
+        
         .copyable {
             cursor: pointer;
             background: #1c2541;
@@ -272,4 +272,225 @@
 <body onload="detectUserLanguage()">
 
 <div class="lang-container">
-    <button class
+    <button class="lang-btn" id="langBtn" onclick="toggleDropdown()">
+        <img src="https://flagcdn.com/w40/hu.png" class="flag-icon" id="currentFlag" alt="Zászló">
+        <span id="currentLangText">Magyar</span> ▾
+    </button>
+    <div class="lang-dropdown" id="langDropdown">
+        <div class="lang-option" onclick="selectLang('hu', 'Magyar', 'hu')">
+            <img src="https://flagcdn.com/w40/hu.png" class="flag-icon" alt="Magyar"> Magyar
+        </div>
+        <div class="lang-option" onclick="selectLang('en', 'English', 'gb')">
+            <img src="https://flagcdn.com/w40/gb.png" class="flag-icon" alt="English"> English
+        </div>
+        <div class="lang-option" onclick="selectLang('de', 'Deutsch', 'de')">
+            <img src="https://flagcdn.com/w40/de.png" class="flag-icon" alt="Deutsch"> Deutsch
+        </div>
+        <div class="lang-option" onclick="selectLang('fr', 'Français', 'fr')">
+            <img src="https://flagcdn.com/w40/fr.png" class="flag-icon" alt="Français"> Français
+        </div>
+        <div class="lang-option" onclick="selectLang('it', 'Italiano', 'it')">
+            <img src="https://flagcdn.com/w40/it.png" class="flag-icon" alt="Italiano"> Italiano
+        </div>
+        <div class="lang-option" onclick="selectLang('es', 'Español', 'es')">
+            <img src="https://flagcdn.com/w40/es.png" class="flag-icon" alt="Español"> Español
+        </div>
+        <div class="lang-option" onclick="selectLang('sv', 'Svenska', 'se')">
+            <img src="https://flagcdn.com/w40/se.png" class="flag-icon" alt="Svenska"> Svenska
+        </div>
+        <div class="lang-option" onclick="selectLang('no', 'Norsk', 'no')">
+            <img src="https://flagcdn.com/w40/no.png" class="flag-icon" alt="Norsk"> Norsk
+        </div>
+        <div class="lang-option" onclick="selectLang('pl', 'Polski', 'pl')">
+            <img src="https://flagcdn.com/w40/pl.png" class="flag-icon" alt="Polski"> Polski
+        </div>
+        <div class="lang-option" onclick="selectLang('zh', '中文', 'cn')">
+            <img src="https://flagcdn.com/w40/cn.png" class="flag-icon" alt="中文"> 中文
+        </div>
+    </div>
+</div>
+
+<div class="container">
+    <header>
+        <a href="https://www.youtube.com/@airplanefans" target="_blank" class="badge" id="ytBadge">✈️ Airplane Fans YouTube Csatorna</a>
+        <h1 id="headerTitle">Segíts valóra váltani a repülős álmomat!</h1>
+        <p class="subtitle" id="headerSubtitle">14 éves vagyok. A célom a PPL kisgép-pilóta szakszolgálati engedély megszerzése, és egy napon egy Airbus A350-es utasszállító vezetése!</p>
+    </header>
+
+    <div class="card">
+        <div class="progress-title">
+            <span id="goalTitle">Cél: PPL Motoros Kisgép Tanfolyam (45 óra + Elmélet)</span>
+            <span>0,56% (25 000 Ft / 4 500 000 Ft)</span>
+        </div>
+        <div class="progress-bar-bg">
+            <div class="progress-bar-fill" style="width: 2.5%; min-width: 12px;"></div>
+        </div>
+        <p style="font-size: 0.85rem; color: #94a3b8;" id="goalSub">Következő mérföldkő: Az elméleti vizsgák és az első repült órák díja.</p>
+    </div>
+
+    <div class="card">
+        <h2 style="margin-bottom: 15px; color: #48cae4;" id="storyHeading">A Történetem & Az Álmom</h2>
+        <p class="story-text" id="storyP1">
+            Sziasztok! 14 éves vagyok, és a repülés a mindenem. A legnagyobb álmom, hogy egy napon egy <span class="highlight">Airbus A350-es óriásgép</span> pilótafülkéjében ülhessek kereskedelmi pilótaként.
+        </p>
+        <p class="story-text" id="storyP2">
+            Az ehhez vezető út első komoly lépése a <span class="highlight">PPL (Private Pilot License) kisgépes pilótavizsga</span> megszerzése. Ennek a teljes költsége (üzemanyag, oktatói díj, repült órák, hatósági vizsgák) kb. <strong>4 500 000 Ft</strong>.
+        </p>
+        <p class="story-text" id="storyP3">
+            A 0-ról indulok el, és a YouTube-on az <strong>Airplane Fans</strong> csatornán minden egyes felkészülést, tanulást és mérföldkövet megosztok veletek!
+        </p>
+    </div>
+
+    <!-- Dicsőségfal -->
+    <div class="card">
+        <h2 style="color: #48cae4; font-size: 1.2rem; margin-bottom: 10px;" id="wallOfFameHeading">🌟 Külön Köszönet a Támogatóknak!</h2>
+        <p style="color: #94a3b8; font-size: 0.95rem; margin-bottom: 15px;" id="wallOfFameSub">Itt tüntetem fel azokat, akik hozzájárultak a pilótaképzésemhez:</p>
+        <div class="supporter-list">
+            <span class="supporter-badge">István, Julianna, Sándor</span>
+        </div>
+    </div>
+
+    <div class="card" style="text-align: center;">
+        <h2 style="color: #48cae4;" id="supportHeading">Így támogathatod a pilótaképzésemet</h2>
+        <p style="color: #94a3b8; margin-top: 5px; margin-bottom: 20px;" id="supportSub">Minden támogatás 100%-ban, közvetítői jutalékok nélkül jut el hozzám banki átutalással:</p>
+
+        <!-- Banki utalási adatok -->
+        <div class="bank-grid">
+            <div class="bank-box">
+                <div class="bank-info">
+                    <h3 style="color: #48cae4; font-size: 1.05rem; margin-bottom: 12px;" id="localHeading">🇭🇺 Belföldi Utalás (Ft)</h3>
+                    
+                    <p style="margin-top: 15px;"><span><strong id="nameLabel1">Név:</strong></span> <span class="copyable" onclick="copyText('PAPP AMBRUS JONATÁN', this)">PAPP AMBRUS JONATÁN</span></p>
+                    <p><span><strong id="bankLabel1">Bank:</strong></span> <span style="color: #e2e8f0;">CIB Bank</span></p>
+                    <p><span><strong id="accLabel1">Számlaszám:</strong></span> <span class="copyable" onclick="copyText('10700457-74630967-51100005', this)">10700457-74630967-51100005</span></p>
+                    <p><span><strong id="msgLabel1">Közlemény:</strong></span> <span class="copyable" onclick="copyText('Airplane Fans támogatás', this)">Airplane Fans támogatás</span></p>
+                </div>
+            </div>
+
+            <div class="bank-box" style="border-left-color: #ffdd00;">
+                <div class="bank-info">
+                    <h3 style="color: #ffdd00; font-size: 1.05rem; margin-bottom: 12px;" id="intlHeading">🌍 Nemzetközi Utalás (IBAN)</h3>
+                    <p><span><strong id="nameLabel2">Név:</strong></span> <span class="copyable" onclick="copyText('PAPP AMBRUS JONATÁN', this)">PAPP AMBRUS JONATÁN</span></p>
+                    <p><span><strong id="bankLabel2">Bank:</strong></span> <span style="color: #e2e8f0;">CIB Bank</span></p>
+                    <p><span><strong>IBAN:</strong></span> <span class="copyable" onclick="copyText('HU17107004577463096751100005', this)">HU17107004577463096751100005</span></p>
+                    <p><span><strong>SWIFT/BIC:</strong></span> <span class="copyable" onclick="copyText('CIBHHUHB', this)">CIBHHUHB</span></p>
+                    <p><span><strong id="msgLabel2">Közlemény:</strong></span> <span class="copyable" onclick="copyText('Airplane Fans támogatás', this)">Airplane Fans támogatás</span></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Gomb -->
+        <div class="button-group">
+            <a href="https://www.youtube.com/@airplanefans" target="_blank" class="btn btn-yt" id="ytBtn">
+                ▶️ Airplane Fans YouTube Csatorna
+            </a>
+        </div>
+    </div>
+
+    <footer>
+        <p id="footerText">© 2026 Airplane Fans. Minden jog fenntartva.</p>
+    </footer>
+</div>
+
+<script>
+function toggleDropdown() {
+    document.getElementById("langDropdown").classList.toggle("show");
+}
+
+window.onclick = function(event) {
+    if (!event.target.closest('.lang-container')) {
+        var dropdowns = document.getElementsByClassName("lang-dropdown");
+        for (var i = 0; i < dropdowns.length; i++) {
+            var openDropdown = dropdowns[i];
+            if (openDropdown.classList.contains('show')) {
+                openDropdown.classList.remove('show');
+            }
+        }
+    }
+}
+
+function detectUserLanguage() {
+    let userLang = navigator.language || navigator.userLanguage; 
+    let shortLang = userLang.substring(0, 2).toLowerCase();
+
+    let supportedLanguages = ['hu', 'en', 'de', 'fr', 'it', 'es', 'sv', 'no', 'pl', 'zh'];
+
+    if (supportedLanguages.includes(shortLang)) {
+        let langNames = {
+            'hu': ['Magyar', 'hu'],
+            'en': ['English', 'gb'],
+            'de': ['Deutsch', 'de'],
+            'fr': ['Français', 'fr'],
+            'it': ['Italiano', 'it'],
+            'es': ['Español', 'es'],
+            'sv': ['Svenska', 'se'],
+            'no': ['Norsk', 'no'],
+            'pl': ['Polski', 'pl'],
+            'zh': ['中文', 'cn']
+        };
+        selectLang(shortLang, langNames[shortLang][0], langNames[shortLang][1]);
+    } else {
+        selectLang('en', 'English', 'gb');
+    }
+}
+
+function selectLang(langCode, langName, flagName) {
+    document.getElementById("currentLangText").innerText = langName;
+    document.getElementById("currentFlag").src = "https://flagcdn.com/w40/" + flagName + ".png";
+    var dropdown = document.getElementById("langDropdown");
+    if(dropdown.classList.contains("show")) {
+        dropdown.classList.remove("show");
+    }
+
+    if (translations[langCode]) {
+        let t = translations[langCode];
+        document.getElementById("ytBadge").innerText = t.ytBadge;
+        document.getElementById("headerTitle").innerText = t.headerTitle;
+        document.getElementById("headerSubtitle").innerText = t.headerSubtitle;
+        document.getElementById("goalTitle").innerText = t.goalTitle;
+        document.getElementById("goalSub").innerText = t.goalSub;
+        document.getElementById("storyHeading").innerText = t.storyHeading;
+        document.getElementById("storyP1").innerHTML = t.storyP1;
+        document.getElementById("storyP2").innerHTML = t.storyP2;
+        document.getElementById("storyP3").innerHTML = t.storyP3;
+        document.getElementById("wallOfFameHeading").innerText = t.wallOfFameHeading;
+        document.getElementById("wallOfFameSub").innerText = t.wallOfFameSub;
+        document.getElementById("supportHeading").innerText = t.supportHeading;
+        document.getElementById("supportSub").innerText = t.supportSub;
+        document.getElementById("localHeading").innerText = t.localHeading;
+        document.getElementById("intlHeading").innerText = t.intlHeading;
+        document.getElementById("nameLabel1").innerText = t.nameLabel1;
+        document.getElementById("bankLabel1").innerText = t.bankLabel1;
+        document.getElementById("accLabel1").innerText = t.accLabel1;
+        document.getElementById("msgLabel1").innerText = t.msgLabel1;
+        document.getElementById("nameLabel2").innerText = t.nameLabel2;
+        document.getElementById("bankLabel2").innerText = t.bankLabel2;
+        document.getElementById("msgLabel2").innerText = t.msgLabel2;
+        document.getElementById("ytBtn").innerText = t.ytBtn;
+        document.getElementById("footerText").innerText = t.footerText;
+    }
+}
+
+function copyText(text, element) {
+    navigator.clipboard.writeText(text).then(function() {
+        let originalText = element.innerText;
+        element.innerText = "Másolva! ✓";
+        setTimeout(function() {
+            element.innerText = originalText;
+        }, 2000);
+    }, function(err) {
+        console.error('Hiba a másoláskor: ', err);
+    });
+}
+
+const translations = {
+    hu: {
+        ytBadge: "✈️ Airplane Fans YouTube Csatorna",
+        headerTitle: "Segíts valóra váltani a repülős álmomat!",
+        headerSubtitle: "14 éves vagyok. A célom a PPL kisgép-pilóta szakszolgálati engedély megszerzése, és egy napon egy Airbus A350-es utasszállító vezetése!",
+        goalTitle: "Cél: PPL Motoros Kisgép Tanfolyam (45 óra + Elmélet)",
+        goalSub: "Következő mérföldkő: Az elméleti vizsgák és az első repült órák díja.",
+        storyHeading: "A Történetem & Az Álmom",
+        storyP1: "Sziasztok! 14 éves vagyok, és a repülés a mindenem. A legnagyobb álmom, hogy egy napon egy <span class='highlight'>Airbus A350-es óriásgép</span> pilótafülkéjében ülhessek kereskedelmi pilótaként.",
+        storyP2: "Az ehhez vezető út első komoly lépése a <span class='highlight'>PPL (Private Pilot License) kisgépes pilótavizsga</span> megszerzése. Ennek a teljes költsége (üzemanyag, oktatói díj, repült órák, hatósági vizsgák) kb. <strong>4 500 000 Ft</strong>.",
+        storyP3: "A 0-ról indulok el, és a YouTube-on az <strong>Airplane
