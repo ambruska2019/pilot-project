@@ -24,7 +24,7 @@
             margin: 0 auto;
             padding: 40px 20px;
         }
-        
+
         /* Zászlós Nyelvválasztó Menü */
         .lang-container {
             position: absolute;
@@ -208,7 +208,7 @@
             flex-wrap: wrap;
             gap: 8px;
         }
-        
+
         .copyable {
             cursor: pointer;
             background: #1c2541;
@@ -269,7 +269,7 @@
         }
     </style>
 </head>
-<body onload="detectUserLanguage()">
+<body onload="initLanguageByIp()">
 
 <div class="lang-container">
     <button class="lang-btn" id="langBtn" onclick="toggleDropdown()">
@@ -359,7 +359,6 @@
             <div class="bank-box">
                 <div class="bank-info">
                     <h3 style="color: #48cae4; font-size: 1.05rem; margin-bottom: 12px;" id="localHeading">🇭🇺 Belföldi Utalás (Ft)</h3>
-                    
                     <p style="margin-top: 15px;"><span><strong id="nameLabel1">Név:</strong></span> <span class="copyable" onclick="copyText('PAPP AMBRUS JONATÁN', this)">PAPP AMBRUS JONATÁN</span></p>
                     <p><span><strong id="bankLabel1">Bank:</strong></span> <span style="color: #e2e8f0;">CIB Bank</span></p>
                     <p><span><strong id="accLabel1">Számlaszám:</strong></span> <span class="copyable" onclick="copyText('10700457-74630967-51100005', this)">10700457-74630967-51100005</span></p>
@@ -393,6 +392,33 @@
 </div>
 
 <script>
+const langMeta = {
+    'hu': ['Magyar', 'hu'],
+    'en': ['English', 'gb'],
+    'de': ['Deutsch', 'de'],
+    'fr': ['Français', 'fr'],
+    'it': ['Italiano', 'it'],
+    'es': ['Español', 'es'],
+    'sv': ['Svenska', 'se'],
+    'no': ['Norsk', 'no'],
+    'pl': ['Polski', 'pl'],
+    'zh': ['中文', 'cn']
+};
+
+// Országkódok leképezése a támogatott 10 nyelvre
+const countryToLang = {
+    'HU': 'hu',
+    'DE': 'de', 'AT': 'de', 'CH': 'de', 'LI': 'de',
+    'FR': 'fr', 'BE': 'fr', 'LU': 'fr', 'MC': 'fr',
+    'IT': 'it', 'SM': 'it', 'VA': 'it',
+    'ES': 'es', 'MX': 'es', 'AR': 'es', 'CO': 'es', 'CL': 'es', 'PE': 'es',
+    'SE': 'sv', 'FI': 'sv',
+    'NO': 'no',
+    'PL': 'pl',
+    'CN': 'zh', 'TW': 'zh', 'HK': 'zh', 'SG': 'zh',
+    'GB': 'en', 'US': 'en', 'CA': 'en', 'AU': 'en', 'NZ': 'en', 'IE': 'en'
+};
+
 function toggleDropdown() {
     document.getElementById("langDropdown").classList.toggle("show");
 }
@@ -409,66 +435,101 @@ window.onclick = function(event) {
     }
 }
 
-function detectUserLanguage() {
-    let userLang = navigator.language || navigator.userLanguage; 
+function applyLangCode(code) {
+    var target = langMeta[code] ? code : 'en';
+    selectLang(target, langMeta[target][0], langMeta[target][1]);
+}
+
+function fallbackBrowserLanguage() {
+    let userLang = navigator.language || navigator.userLanguage || 'en';
     let shortLang = userLang.substring(0, 2).toLowerCase();
+    applyLangCode(shortLang);
+}
 
-    let supportedLanguages = ['hu', 'en', 'de', 'fr', 'it', 'es', 'sv', 'no', 'pl', 'zh'];
-
-    if (supportedLanguages.includes(shortLang)) {
-        let langNames = {
-            'hu': ['Magyar', 'hu'],
-            'en': ['English', 'gb'],
-            'de': ['Deutsch', 'de'],
-            'fr': ['Français', 'fr'],
-            'it': ['Italiano', 'it'],
-            'es': ['Español', 'es'],
-            'sv': ['Svenska', 'se'],
-            'no': ['Norsk', 'no'],
-            'pl': ['Polski', 'pl'],
-            'zh': ['中文', 'cn']
-        };
-        selectLang(shortLang, langNames[shortLang][0], langNames[shortLang][1]);
-    } else {
-        selectLang('en', 'English', 'gb');
+function initLanguageByIp() {
+    // Ha a felhasználó már kézzel választott nyelvet ebben a munkamenetben, azt tartjuk meg
+    var savedLang = null;
+    try { savedLang = sessionStorage.getItem('selectedLang'); } catch (e) {}
+    if (savedLang && langMeta[savedLang]) {
+        applyLangCode(savedLang);
+        return;
     }
+
+    // Gyors időzítő (1.5 mp), hogy lassú hálózatnál ne akadjon meg az oldal
+    var controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    var timeoutId = controller ? setTimeout(function() { controller.abort(); }, 1500) : null;
+
+    fetch('https://ipapi.co/json/', controller ? { signal: controller.signal } : {})
+        .then(function(response) {
+            if (timeoutId) clearTimeout(timeoutId);
+            if (!response.ok) throw new Error('IP lookup failed');
+            return response.json();
+        })
+        .then(function(data) {
+            var cc = (data && data.country_code) ? String(data.country_code).toUpperCase() : '';
+            if (cc && countryToLang[cc]) {
+                applyLangCode(countryToLang[cc]);
+            } else {
+                // Ha az ország nyelve nincs a 10 nyelv között, angolra vált
+                applyLangCode('en');
+            }
+        })
+        .catch(function() {
+            if (timeoutId) clearTimeout(timeoutId);
+            fallbackBrowserLanguage();
+        });
+}
+
+function setTextIfExists(id, value) {
+    var el = document.getElementById(id);
+    if (el) el.innerText = value;
+}
+
+function setHtmlIfExists(id, value) {
+    var el = document.getElementById(id);
+    if (el) el.innerHTML = value;
 }
 
 function selectLang(langCode, langName, flagName) {
-    document.getElementById("currentLangText").innerText = langName;
-    document.getElementById("currentFlag").src = "https://flagcdn.com/w40/" + flagName + ".png";
+    try { sessionStorage.setItem('selectedLang', langCode); } catch (e) {}
+
+    setTextIfExists("currentLangText", langName);
+    var flagEl = document.getElementById("currentFlag");
+    if (flagEl) {
+        flagEl.src = "https://flagcdn.com/w40/" + flagName + ".png";
+    }
     var dropdown = document.getElementById("langDropdown");
-    if(dropdown.classList.contains("show")) {
+    if (dropdown && dropdown.classList.contains("show")) {
         dropdown.classList.remove("show");
     }
 
-    if (translations[langCode]) {
-        let t = translations[langCode];
-        document.getElementById("ytBadge").innerText = t.ytBadge;
-        document.getElementById("headerTitle").innerText = t.headerTitle;
-        document.getElementById("headerSubtitle").innerText = t.headerSubtitle;
-        document.getElementById("goalTitle").innerText = t.goalTitle;
-        document.getElementById("goalSub").innerText = t.goalSub;
-        document.getElementById("storyHeading").innerText = t.storyHeading;
-        document.getElementById("storyP1").innerHTML = t.storyP1;
-        document.getElementById("storyP2").innerHTML = t.storyP2;
-        document.getElementById("storyP3").innerHTML = t.storyP3;
-        document.getElementById("wallOfFameHeading").innerText = t.wallOfFameHeading;
-        document.getElementById("wallOfFameSub").innerText = t.wallOfFameSub;
-        document.getElementById("supportHeading").innerText = t.supportHeading;
-        document.getElementById("supportSub").innerText = t.supportSub;
-        document.getElementById("localHeading").innerText = t.localHeading;
-        document.getElementById("intlHeading").innerText = t.intlHeading;
-        document.getElementById("nameLabel1").innerText = t.nameLabel1;
-        document.getElementById("bankLabel1").innerText = t.bankLabel1;
-        document.getElementById("accLabel1").innerText = t.accLabel1;
-        document.getElementById("msgLabel1").innerText = t.msgLabel1;
-        document.getElementById("nameLabel2").innerText = t.nameLabel2;
-        document.getElementById("bankLabel2").innerText = t.bankLabel2;
-        document.getElementById("msgLabel2").innerText = t.msgLabel2;
-        document.getElementById("ytBtn").innerText = t.ytBtn;
-        document.getElementById("footerText").innerText = t.footerText;
-    }
+    var t = translations[langCode];
+    if (!t) return;
+
+    setTextIfExists("ytBadge", t.ytBadge);
+    setTextIfExists("headerTitle", t.headerTitle);
+    setTextIfExists("headerSubtitle", t.headerSubtitle);
+    setTextIfExists("goalTitle", t.goalTitle);
+    setTextIfExists("goalSub", t.goalSub);
+    setTextIfExists("storyHeading", t.storyHeading);
+    setHtmlIfExists("storyP1", t.storyP1);
+    setHtmlIfExists("storyP2", t.storyP2);
+    setHtmlIfExists("storyP3", t.storyP3);
+    setTextIfExists("wallOfFameHeading", t.wallOfFameHeading);
+    setTextIfExists("wallOfFameSub", t.wallOfFameSub);
+    setTextIfExists("supportHeading", t.supportHeading);
+    setTextIfExists("supportSub", t.supportSub);
+    setTextIfExists("localHeading", t.localHeading);
+    setTextIfExists("intlHeading", t.intlHeading);
+    setTextIfExists("nameLabel1", t.nameLabel1);
+    setTextIfExists("bankLabel1", t.bankLabel1);
+    setTextIfExists("accLabel1", t.accLabel1);
+    setTextIfExists("msgLabel1", t.msgLabel1);
+    setTextIfExists("nameLabel2", t.nameLabel2);
+    setTextIfExists("bankLabel2", t.bankLabel2);
+    setTextIfExists("msgLabel2", t.msgLabel2);
+    setTextIfExists("ytBtn", t.ytBtn);
+    setTextIfExists("footerText", t.footerText);
 }
 
 function copyText(text, element) {
@@ -493,4 +554,259 @@ const translations = {
         storyHeading: "A Történetem & Az Álmom",
         storyP1: "Sziasztok! 14 éves vagyok, és a repülés a mindenem. A legnagyobb álmom, hogy egy napon egy <span class='highlight'>Airbus A350-es óriásgép</span> pilótafülkéjében ülhessek kereskedelmi pilótaként.",
         storyP2: "Az ehhez vezető út első komoly lépése a <span class='highlight'>PPL (Private Pilot License) kisgépes pilótavizsga</span> megszerzése. Ennek a teljes költsége (üzemanyag, oktatói díj, repült órák, hatósági vizsgák) kb. <strong>4 500 000 Ft</strong>.",
-        storyP3: "A 0-ról indulok el, és a YouTube-on az <strong>Airplane
+        storyP3: "A 0-ról indulok el, és a YouTube-on az <strong>Airplane Fans</strong> csatornán minden egyes felkészülést, tanulást és mérföldkövet megosztok veletek!",
+        wallOfFameHeading: "🌟 Külön Köszönet a Támogatóknak!",
+        wallOfFameSub: "Itt tüntetem fel azokat, akik hozzájárultak a pilótaképzésemhez:",
+        supportHeading: "Így támogathatod a pilótaképzésemet",
+        supportSub: "Minden támogatás 100%-ban, közvetítői jutalékok nélkül jut el hozzám banki átutalással:",
+        localHeading: "🇭🇺 Belföldi Utalás (Ft)",
+        intlHeading: "🌍 Nemzetközi Utalás (IBAN)",
+        nameLabel1: "Név:",
+        bankLabel1: "Bank:",
+        accLabel1: "Számlaszám:",
+        msgLabel1: "Közlemény:",
+        nameLabel2: "Név:",
+        bankLabel2: "Bank:",
+        msgLabel2: "Közlemény:",
+        ytBtn: "▶️ Airplane Fans YouTube Csatorna",
+        footerText: "© 2026 Airplane Fans. Minden jog fenntartva."
+    },
+    en: {
+        ytBadge: "✈️ Airplane Fans YouTube Channel",
+        headerTitle: "Help Me Achieve My Aviation Dream!",
+        headerSubtitle: "I am 14 years old. My goal is to earn my PPL license and one day pilot an Airbus A350 passenger airliner!",
+        goalTitle: "Goal: PPL Private Pilot License (45 Hours + Theory)",
+        goalSub: "Next milestone: Theoretical exams and initial flight training fees.",
+        storyHeading: "My Story & My Dream",
+        storyP1: "Hi everyone! I am 14 years old and aviation is my life. My dream is to sit in the cockpit of an <span class='highlight'>Airbus A350</span> as a commercial airline pilot.",
+        storyP2: "The first major milestone on this journey is obtaining a <span class='highlight'>PPL (Private Pilot License)</span>. The total cost is approx. <strong>11,500 EUR / 4,500,000 HUF</strong>.",
+        storyP3: "I am starting from scratch, and I will share every lesson and milestone with you on my YouTube channel <strong>Airplane Fans</strong>!",
+        wallOfFameHeading: "🌟 Special Thanks to Supporters!",
+        wallOfFameSub: "Here I list everyone who contributed to my pilot training:",
+        supportHeading: "How You Can Support My Pilot Training",
+        supportSub: "100% of your donation goes directly toward my flight hours without platform fees via bank transfer:",
+        localHeading: "🇭🇺 Domestic Transfer (HUF)",
+        intlHeading: "🌍 International Transfer (IBAN)",
+        nameLabel1: "Name:",
+        bankLabel1: "Bank:",
+        accLabel1: "Account Number:",
+        msgLabel1: "Note:",
+        nameLabel2: "Name:",
+        bankLabel2: "Bank:",
+        msgLabel2: "Note:",
+        ytBtn: "▶️ Airplane Fans YouTube Channel",
+        footerText: "© 2026 Airplane Fans. All rights reserved."
+    },
+    de: {
+        ytBadge: "✈️ Airplane Fans YouTube-Kanal",
+        headerTitle: "Hilf mir, meinen Traum vom Fliegen zu verwirklichen!",
+        headerSubtitle: "Ich bin 14 Jahre alt. Mein Ziel ist der Erwerb der PPL-Lizenz und eines Tages ein Airbus A350 Passagierflugzeug zu steuern!",
+        goalTitle: "Ziel: PPL Privatpilotenausbildung (45 Stunden + Theorie)",
+        goalSub: "Nächster Meilenstein: Theorieprüfungen und die ersten Flugstunden.",
+        storyHeading: "Meine Geschichte & Mein Traum",
+        storyP1: "Hallo zusammen! Ich bin 14 Jahre alt und die Fliegerei ist mein Leben. Mein Traum ist es, im Cockpit eines <span class='highlight'>Airbus A350</span> zu sitzen.",
+        storyP2: "Der erste große Schritt ist der Erwerb der <span class='highlight'>PPL</span> für ca. <strong>11.500 EUR / 4.500.000 HUF</strong>.",
+        storyP3: "Ich fange bei Null an und teile jeden Meilenstein auf meinem YouTube-Kanal <strong>Airplane Fans</strong>!",
+        wallOfFameHeading: "🌟 Herzlichen Dank an die Unterstützer!",
+        wallOfFameSub: "Hier präsentiere ich alle, die zu meiner Ausbildung beigetragen haben:",
+        supportHeading: "So kannst du meine Pilotenausbildung unterstützen",
+        supportSub: "100 % deiner Unterstützung gehen ohne Plattformgebühren per Banküberweisung direkt an mich:",
+        localHeading: "🇭🇺 Inlandsüberweisung (HUF)",
+        intlHeading: "🌍 Internationale Überweisung (IBAN)",
+        nameLabel1: "Name:",
+        bankLabel1: "Bank:",
+        accLabel1: "Kontonummer:",
+        msgLabel1: "Verwendungszweck:",
+        nameLabel2: "Name:",
+        bankLabel2: "Bank:",
+        msgLabel2: "Verwendungszweck:",
+        ytBtn: "▶️ Airplane Fans YouTube-Kanal",
+        footerText: "© 2026 Airplane Fans. Alle Rechte vorbehalten."
+    },
+    fr: {
+        ytBadge: "✈️ Chaîne YouTube Airplane Fans",
+        headerTitle: "Aidez-moi à réaliser mon rêve d'aviation !",
+        headerSubtitle: "J'ai 14 ans. Mon objectif est d'obtenir ma licence PPL et de piloter un jour un avion de ligne Airbus A350 !",
+        goalTitle: "Objectif : Licence de pilote privé PPL (45 heures + Théorie)",
+        goalSub: "Prochaine étape : Examens théoriques et premières heures de vol.",
+        storyHeading: "Mon Histoire & Mon Rêve",
+        storyP1: "Bonjour à tous ! J'ai 14 ans et l'aviation est toute ma vie. Mon rêve est de m'asseoir dans le cockpit d'un <span class='highlight'>Airbus A350</span>.",
+        storyP2: "La première grande étape est l'obtention de la licence <span class='highlight'>PPL</span> d'environ <strong>4 500 000 HUF</strong>.",
+        storyP3: "Je pars de zéro et je partagerai chaque étape avec vous sur ma chaîne YouTube <strong>Airplane Fans</strong> !",
+        wallOfFameHeading: "🌟 Un Grand Merci aux Donateurs !",
+        wallOfFameSub: "Voici ceux qui ont contribué à ma formation de pilote :",
+        supportHeading: "Comment soutenir ma formation de pilote",
+        supportSub: "100 % de votre don va directement à mes heures de vol, sans frais, via virement bancaire :",
+        localHeading: "🇭🇺 Virement National (HUF)",
+        intlHeading: "🌍 Virement International (IBAN)",
+        nameLabel1: "Nom :",
+        bankLabel1: "Banque :",
+        accLabel1: "Numéro de compte :",
+        msgLabel1: "Motif :",
+        nameLabel2: "Nom :",
+        bankLabel2: "Banque :",
+        msgLabel2: "Motif :",
+        ytBtn: "▶️ Chaîne YouTube Airplane Fans",
+        footerText: "© 2026 Airplane Fans. Tous droits réservés."
+    },
+    it: {
+        ytBadge: "✈️ Canale YouTube Airplane Fans",
+        headerTitle: "Aiutami a realizzare il mio sogno di volare!",
+        headerSubtitle: "Ho 14 anni. Il mio obiettivo è ottenere la licenza PPL e un giorno pilotare un aereo di linea Airbus A350!",
+        goalTitle: "Obiettivo: Licenza di Pilota Privato PPL (45 Ore + Teoria)",
+        goalSub: "Prossima tappa: Esami teorici e costo delle prime ore di volo.",
+        storyHeading: "La Mia Storia & Il Mio Sogno",
+        storyP1: "Ciao a tutti! Ho 14 anni e l'aviazione è la mia vita. Il mio sogno è sedermi nella cabina di pilotaggio di un <span class='highlight'>Airbus A350</span>.",
+        storyP2: "Il primo vero passo è l'ottenimento della licenza <span class='highlight'>PPL</span> di circa <strong>4.500.000 HUF</strong>.",
+        storyP3: "Parto da zero e condividerò tutto sul mio canale YouTube <strong>Airplane Fans</strong>!",
+        wallOfFameHeading: "🌟 Un Ringraziamento Speciale ai Sostenitori!",
+        wallOfFameSub: "Qui elenco coloro che hanno contribuito al mio addestramento:",
+        supportHeading: "Come puoi sostenere il mio addestramento da pilota",
+        supportSub: "Il 100% della tua donazione va direttamente alle mie ore di volo tramite bonifico bancario, senza commissioni:",
+        localHeading: "🇭🇺 Bonifico Nazionale (HUF)",
+        intlHeading: "🌍 Bonifico Internazionale (IBAN)",
+        nameLabel1: "Nome:",
+        bankLabel1: "Banca:",
+        accLabel1: "Numero di conto:",
+        msgLabel1: "Causale:",
+        nameLabel2: "Nome:",
+        bankLabel2: "Banca:",
+        msgLabel2: "Causale:",
+        ytBtn: "▶️ Canale YouTube Airplane Fans",
+        footerText: "© 2026 Airplane Fans. Tutti i diritti riservati."
+    },
+    es: {
+        ytBadge: "✈️ Canal de YouTube Airplane Fans",
+        headerTitle: "¡Ayúdame a hacer realidad mi sueño de volar!",
+        headerSubtitle: "Tengo 14 años. Mi objetivo es obtener mi licencia PPL y un día pilotar un avión comercial Airbus A350.",
+        goalTitle: "Objetivo: Licencia de Piloto Privado PPL (45 Horas + Teoría)",
+        goalSub: "Próxima meta: Exámenes teóricos y primeras horas de vuelo.",
+        storyHeading: "Mi Historia y Mi Sueño",
+        storyP1: "¡Hola a todos! Tengo 14 años y la aviación lo es todo para mí. Mi sueño es sentarme en la cabina de un <span class='highlight'>Airbus A350</span>.",
+        storyP2: "El primer gran paso es obtener la licencia <span class='highlight'>PPL</span> de aprox. <strong>4.500.000 HUF</strong>.",
+        storyP3: "¡Empiezo desde cero y lo compartiré en mi canal de YouTube <strong>Airplane Fans</strong>!",
+        wallOfFameHeading: "🌟 ¡Un Agradecimiento Especial a los Donantes!",
+        wallOfFameSub: "Aquí menciono a quienes han apoyado mi entrenamiento:",
+        supportHeading: "Cómo puedes apoyar mi entrenamiento de piloto",
+        supportSub: "El 100% de tu donación va directamente a mis horas de vuelo por transferencia bancaria, sin comisiones:",
+        localHeading: "🇭🇺 Transferencia Nacional (HUF)",
+        intlHeading: "🌍 Transferencia Internacional (IBAN)",
+        nameLabel1: "Nombre:",
+        bankLabel1: "Banco:",
+        accLabel1: "Número de cuenta:",
+        msgLabel1: "Concepto:",
+        nameLabel2: "Nombre:",
+        bankLabel2: "Banco:",
+        msgLabel2: "Concepto:",
+        ytBtn: "▶️ Canal de YouTube Airplane Fans",
+        footerText: "© 2026 Airplane Fans. Todos los derechos reservados."
+    },
+    sv: {
+        ytBadge: "✈️ Airplane Fans YouTube-kanal",
+        headerTitle: "Hjälp mig att förverkliga min flygdröm!",
+        headerSubtitle: "Jag är 14 år gammal. Mitt mål är att ta mitt PPL-certifikat och en dag flyga en Airbus A350 som trafikflygare!",
+        goalTitle: "Mål: PPL Privatflygarcertifikat (45 Timmar + Teori)",
+        goalSub: "Nästa delmål: Teoretiska prov och avgift för de första flygtimmarna.",
+        storyHeading: "Min Historia & Min Dröm",
+        storyP1: "Hej allihopa! Jag är 14 år gammal och flyg är mitt allt. Min dröm är att sitta i cockpit på en <span class='highlight'>Airbus A350</span>.",
+        storyP2: "Det första stora steget är att ta ett <span class='highlight'>PPL</span> på ca <strong>4 500 000 HUF</strong>.",
+        storyP3: "Jag börjar från noll och delar allt på min YouTube-kanal <strong>Airplane Fans</strong>!",
+        wallOfFameHeading: "🌟 Ett Stort Tack till Stödjarna!",
+        wallOfFameSub: "Här listar jag dem som har bidragit till min pilotutbildning:",
+        supportHeading: "Så kan du stödja min pilotutbildning",
+        supportSub: "100 % av ditt bidrag går direkt till mina flygtimmar via banköverföring utan avgifter:",
+        localHeading: "🇭🇺 Inhemsk Överföring (HUF)",
+        intlHeading: "🌍 Internationell Överföring (IBAN)",
+        nameLabel1: "Namn:",
+        bankLabel1: "Bank:",
+        accLabel1: "Kontonummer:",
+        msgLabel1: "Meddelande:",
+        nameLabel2: "Namn:",
+        bankLabel2: "Bank:",
+        msgLabel2: "Meddelande:",
+        ytBtn: "▶️ Airplane Fans YouTube-kanal",
+        footerText: "© 2026 Airplane Fans. Alla rättigheter förbehållna."
+    },
+    no: {
+        ytBadge: "✈️ Airplane Fans YouTube-kanal",
+        headerTitle: "Hjelp meg med å nå flydrømmen min!",
+        headerSubtitle: "Jeg er 14 år gammel. Målet mitt er å ta PPL-sertifikatet og en dag fly en Airbus A350 som trafikkflyger!",
+        goalTitle: "Mål: PPL Privatflygersertifikat (45 Timer + Teori)",
+        goalSub: "Neste delmål: Teoretiske eksamener og avgifter for de første flytimene.",
+        storyHeading: "Min Historie & Min Drøm",
+        storyP1: "Hei alle sammen! Jeg er 14 år gammel og flyging er livet mitt. Min drøm er å sitte i cockpiten på en <span class='highlight'>Airbus A350</span>.",
+        storyP2: "Det første store steget er å ta et <span class='highlight'>PPL</span> på ca. <strong>4 500 000 HUF</strong>.",
+        storyP3: "Jeg starter fra null og deler alt på YouTube-kanalen min <strong>Airplane Fans</strong>!",
+        wallOfFameHeading: "🌟 En Stor Takk til Støttespillerne!",
+        wallOfFameSub: "Her lister jeg opp de som har bidratt til pilotutdanningen min:",
+        supportHeading: "Hvordan du kan støtte min pilotutdanning",
+        supportSub: "100 % av donasjonen din går direkte til flytimene mine via bankoverføring uten gebyrer:",
+        localHeading: "🇭🇺 Nasjonal Overføring (HUF)",
+        intlHeading: "🌍 Internasjonal Overføring (IBAN)",
+        nameLabel1: "Navn:",
+        bankLabel1: "Bank:",
+        accLabel1: "Kontonummer:",
+        msgLabel1: "Melding:",
+        nameLabel2: "Navn:",
+        bankLabel2: "Bank:",
+        msgLabel2: "Melding:",
+        ytBtn: "▶️ Airplane Fans YouTube-kanal",
+        footerText: "© 2026 Airplane Fans. Alle rettigheter reservert."
+    },
+    pl: {
+        ytBadge: "✈️ Kanał YouTube Airplane Fans",
+        headerTitle: "Pomóż mi spełnić moje marzenie o lataniu!",
+        headerSubtitle: "Mam 14 lat. Moim celem jest zdobycie licencji PPL i pewnego dnia pilotowanie samolotu pasażerskiego Airbus A350!",
+        goalTitle: "Cel: Kurs pilota turystycznego PPL (45 godzin + Teoria)",
+        goalSub: "Kolejny kamień milowy: Egzaminy teoretyczne i opłaty za pierwsze godziny lotu.",
+        storyHeading: "Moja historia i marzenie",
+        storyP1: "Cześć wszystkim! Mam 14 lat, a awiacja to moje życie. Moim marzeniem jest usiąść w kokpicie <span class='highlight'>Airbusa A350</span>.",
+        storyP2: "Pierwszym wielkim krokiem jest uzyskanie licencji <span class='highlight'>PPL</span> o koszcie ok. <strong>4 500 000 HUF</strong>.",
+        storyP3: "Zaczynam od zera i dzielę się wszystkim na moim kanale YouTube <strong>Airplane Fans</strong>!",
+        wallOfFameHeading: "🌟 Specjalne Podziękowania dla Darczyńców!",
+        wallOfFameSub: "Tutaj wymieniam osoby, które wsparły moje szkolenie pilota:",
+        supportHeading: "Jak możesz wesprzeć moje szkolenie pilota",
+        supportSub: "100% Twojej darowizny trafia bezpośrednio na moje godziny lotu przelewem bankowym, bez prowizji:",
+        localHeading: "🇭🇺 Przelew Krajowy (HUF)",
+        intlHeading: "🌍 Przelew Międzynarodowy (IBAN)",
+        nameLabel1: "Imię i nazwisko:",
+        bankLabel1: "Bank:",
+        accLabel1: "Numer konta:",
+        msgLabel1: "Tytułem:",
+        nameLabel2: "Imię i nazwisko:",
+        bankLabel2: "Bank:",
+        msgLabel2: "Tytułem:",
+        ytBtn: "▶️ Kanał YouTube Airplane Fans",
+        footerText: "© 2026 Airplane Fans. Wszelkie prawa zastrzeżone."
+    },
+    zh: {
+        ytBadge: "✈️ Airplane Fans YouTube 频道",
+        headerTitle: "帮助我实现飞行梦想！",
+        headerSubtitle: "我今年14岁。我的目标是获得 PPL 私人飞行员执照，有一天能驾驶空中客车 A350 客机！",
+        goalTitle: "目标：PPL 私人飞行员课程（45小时 + 理论）",
+        goalSub: "下一个里程碑：理论考试和初步飞行训练费用。",
+        storyHeading: "我的故事与梦想",
+        storyP1: "大家好！我今年14岁，航空是我的生命。我最大的梦想是坐在<span class='highlight'>空中客车 A350</span> 的驾驶舱里。",
+        storyP2: "这条道路上的第一个重大里程碑是获得 <span class='highlight'>PPL</span>，总费用约为 <strong>4,500,000 福林</strong>。",
+        storyP3: "我从零开始，我将在我的 YouTube 频道 <strong>Airplane Fans</strong> 上与大家分享每一个里程碑！",
+        wallOfFameHeading: "🌟 特别感谢支持者！",
+        wallOfFameSub: "这里列出所有为我的飞行员培训做出贡献的人：",
+        supportHeading: "如何支持我的飞行员培训",
+        supportSub: "通过银行转账，您的捐款100%直接用于我的飞行小时，无平台手续费：",
+        localHeading: "🇭🇺 国内转账 (HUF)",
+        intlHeading: "🌍 国际转账 (IBAN)",
+        nameLabel1: "姓名:",
+        bankLabel1: "银行:",
+        accLabel1: "账号:",
+        msgLabel1: "备注:",
+        nameLabel2: "姓名:",
+        bankLabel2: "银行:",
+        msgLabel2: "备注:",
+        ytBtn: "▶️ Airplane Fans YouTube 频道",
+        footerText: "© 2026 Airplane Fans. 保留所有权利。"
+    }
+};
+</script>
+
+</body>
+</html>
