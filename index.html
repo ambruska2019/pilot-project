@@ -320,10 +320,10 @@
     <div class="card">
         <div class="progress-title">
             <span id="goalTitle">Cél: PPL Motoros Kisgép Tanfolyam (45 óra + Elmélet)</span>
-            <span>0,56% (25 000 Ft / 4 500 000 Ft)</span>
+            <span>0,67% (30 000 Ft / 4 500 000 Ft)</span>
         </div>
         <div class="progress-bar-bg">
-            <div class="progress-bar-fill" style="width: 2.5%; min-width: 12px;"></div>
+            <div class="progress-bar-fill" style="width: 3%; min-width: 14px;"></div>
         </div>
         <p style="font-size: 0.85rem; color: #94a3b8;" id="goalSub">Következő mérföldkő: Az elméleti vizsgák és az első repült órák díja.</p>
     </div>
@@ -346,6 +346,7 @@
         <h2 style="color: #48cae4; font-size: 1.2rem; margin-bottom: 10px;" id="wallOfFameHeading">🌟 Külön Köszönet a Támogatóknak!</h2>
         <p style="color: #94a3b8; font-size: 0.95rem; margin-bottom: 15px;" id="wallOfFameSub">Itt tüntetem fel azokat, akik hozzájárultak a pilótaképzésemhez:</p>
         <div class="supporter-list">
+            <span class="supporter-badge" style="border-color: #ffdd00; color: #ffdd00;">❤️ Apa</span>
             <span class="supporter-badge">István, Julianna, Sándor</span>
         </div>
     </div>
@@ -447,7 +448,6 @@ function fallbackBrowserLanguage() {
 }
 
 function initLanguageByIp() {
-    // Ha a felhasználó már kézzel választott nyelvet ebben a munkamenetben, azt tartjuk meg
     var savedLang = null;
     try { savedLang = sessionStorage.getItem('selectedLang'); } catch (e) {}
     if (savedLang && langMeta[savedLang]) {
@@ -455,7 +455,6 @@ function initLanguageByIp() {
         return;
     }
 
-    // Gyors időzítő (1.5 mp), hogy lassú hálózatnál ne akadjon meg az oldal
     var controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
     var timeoutId = controller ? setTimeout(function() { controller.abort(); }, 1500) : null;
 
@@ -470,7 +469,6 @@ function initLanguageByIp() {
             if (cc && countryToLang[cc]) {
                 applyLangCode(countryToLang[cc]);
             } else {
-                // Ha az ország nyelve nincs a 10 nyelv között, angolra vált
                 applyLangCode('en');
             }
         })
