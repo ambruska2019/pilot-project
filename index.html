@@ -24,8 +24,6 @@
             margin: 0 auto;
             padding: 40px 20px;
         }
-
-        /* Zászlós Nyelvválasztó Menü */
         .lang-container {
             position: absolute;
             top: 20px;
@@ -81,7 +79,6 @@
         .lang-option:hover {
             background: #25325c;
         }
-
         header {
             text-align: center;
             padding: 40px 0 20px;
@@ -118,7 +115,6 @@
             max-width: 650px;
             margin: 0 auto 30px;
         }
-
         .card {
             background: #1c2541;
             border-radius: 16px;
@@ -127,8 +123,6 @@
             box-shadow: 0 10px 30px rgba(0,0,0,0.3);
             border: 1px solid rgba(255,255,255,0.05);
         }
-
-        /* Progress Bar */
         .progress-title {
             display: flex;
             justify-content: space-between;
@@ -149,7 +143,8 @@
         .progress-bar-fill {
             background: linear-gradient(90deg, #0077b6, #48cae4);
             height: 100%;
-            width: 0%;
+            width: 3%;
+            min-width: 14px;
             border-radius: 10px;
             box-shadow: 0 0 12px rgba(72, 202, 228, 0.5);
         }
@@ -162,8 +157,25 @@
             color: #48cae4;
             font-weight: 600;
         }
-
-        /* Banki utalás blokk */
+        .supporter-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 15px;
+        }
+        .supporter-badge {
+            background: #0b132b;
+            border: 1px solid rgba(72, 202, 228, 0.3);
+            color: #94a3b8;
+            padding: 8px 16px;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            cursor: default;
+        }
         .bank-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -187,7 +199,6 @@
             flex-wrap: wrap;
             gap: 8px;
         }
-
         .copyable {
             cursor: pointer;
             background: #1c2541;
@@ -205,8 +216,6 @@
             color: #0b132b;
             border-color: #48cae4;
         }
-
-        /* Gombok */
         .button-group {
             display: flex;
             flex-wrap: wrap;
@@ -239,7 +248,6 @@
             background: #e60000;
             box-shadow: 0 10px 25px rgba(255, 0, 0, 0.4);
         }
-
         footer {
             text-align: center;
             color: #64748b;
@@ -283,19 +291,4 @@
         <div class="lang-option" onclick="selectLang('pl', 'Polski', 'pl')">
             <img src="https://flagcdn.com/w40/pl.png" class="flag-icon" alt="Polski"> Polski
         </div>
-        <div class="lang-option" onclick="selectLang('zh', '中文', 'cn')">
-            <img src="https://flagcdn.com/w40/cn.png" class="flag-icon" alt="中文"> 中文
-        </div>
-    </div>
-</div>
-
-<div class="container">
-    <header>
-        <a href="https://www.youtube.com/@airplanefans" target="_blank" class="badge" id="ytBadge">✈️ Airplane Fans YouTube Csatorna</a>
-        <h1 id="headerTitle">Segíts valóra váltani a repülős álmomat!</h1>
-        <p class="subtitle" id="headerSubtitle">14 éves vagyok. A célom a PPL kisgép-pilóta szakszolgálati engedély megszerzése, és egy napon egy Airbus A350-es utasszállító vezetése!</p>
-    </header>
-
-    <div class="card">
-        <div class="progress-title">
-            <span id="goalTitle">Cél: PPL
+        <div class="lang-option" onclick="selectLang('
