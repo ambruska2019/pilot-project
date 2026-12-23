@@ -164,25 +164,65 @@
             font-weight: 600;
         }
 
-        /* Támogatók listája (Wall of Fame) */
+        /* Dicsőségfal Rangok */
+        .tier-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .tier-card {
+            background: #0b132b;
+            border-radius: 12px;
+            padding: 18px;
+            border-top: 4px solid #48cae4;
+            text-align: left;
+            box-shadow: inset 0 2px 6px rgba(0,0,0,0.4);
+        }
+        .tier-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+        .tier-amount {
+            font-size: 0.82rem;
+            opacity: 0.85;
+            font-weight: 600;
+        }
+        .tier-bronze { border-top-color: #cd7f32; }
+        .tier-bronze .tier-header { color: #e09f5e; }
+        .tier-silver { border-top-color: #c0c0c0; }
+        .tier-silver .tier-header { color: #e2e8f0; }
+        .tier-gold { border-top-color: #ffd700; }
+        .tier-gold .tier-header { color: #ffd700; }
+        .tier-10k { border-top-color: #38bdf8; }
+        .tier-10k .tier-header { color: #38bdf8; }
+        .tier-20k { border-top-color: #a855f7; }
+        .tier-20k .tier-header { color: #c084fc; }
+        .tier-20kplus { border-top-color: #f43f5e; }
+        .tier-20kplus .tier-header { color: #fb7185; }
+
         .supporter-list {
             display: flex;
             flex-wrap: wrap;
-            gap: 12px;
-            margin-top: 15px;
+            gap: 8px;
         }
         .supporter-badge {
-            background: #0b132b;
-            border: 1px solid rgba(72, 202, 228, 0.3);
-            color: #94a3b8;
-            padding: 8px 16px;
-            border-radius: 10px;
-            font-size: 0.95rem;
+            background: #1c2541;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: #e2e8f0;
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 0.88rem;
             font-weight: 500;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            cursor: default;
+        }
+        .supporter-empty {
+            color: #64748b;
+            font-size: 0.85rem;
+            font-style: italic;
         }
 
         /* Banki utalás blokk */
@@ -342,12 +382,77 @@
         </p>
     </div>
 
-    <!-- Dicsőségfal -->
+    <!-- Dicsőségfal Rangsor -->
     <div class="card">
-        <h2 style="color: #48cae4; font-size: 1.2rem; margin-bottom: 10px;" id="wallOfFameHeading">🌟 Külön Köszönet a Támogatóknak!</h2>
-        <p style="color: #94a3b8; font-size: 0.95rem; margin-bottom: 15px;" id="wallOfFameSub">Itt tüntetem fel azokat, akik hozzájárultak a pilótaképzésemhez:</p>
-        <div class="supporter-list">
-            <span class="supporter-badge">Apa, István, Julianna, Sándor</span>
+        <h2 style="color: #48cae4; font-size: 1.25rem; margin-bottom: 10px;" id="wallOfFameHeading">🌟 Külön Köszönet a Támogatóknak!</h2>
+        <p style="color: #94a3b8; font-size: 0.95rem; margin-bottom: 10px;" id="wallOfFameSub">Itt tüntetem fel rangok szerint azokat, akik hozzájárultak a pilótaképzésemhez:</p>
+
+        <div class="tier-grid">
+            <!-- Bronz -->
+            <div class="tier-card tier-bronze">
+                <div class="tier-header">
+                    <span id="tierBronzeTitle">🥉 Bronz</span>
+                    <span class="tier-amount">1 000 Ft</span>
+                </div>
+                <div class="supporter-list">
+                    <span class="supporter-empty" id="emptyBronze">Légy te az első!</span>
+                </div>
+            </div>
+
+            <!-- Szilver -->
+            <div class="tier-card tier-silver">
+                <div class="tier-header">
+                    <span id="tierSilverTitle">🥈 Szilver</span>
+                    <span class="tier-amount">2 000 Ft</span>
+                </div>
+                <div class="supporter-list">
+                    <span class="supporter-empty" id="emptySilver">Légy te az első!</span>
+                </div>
+            </div>
+
+            <!-- Gold -->
+            <div class="tier-card tier-gold">
+                <div class="tier-header">
+                    <span id="tierGoldTitle">🥇 Gold</span>
+                    <span class="tier-amount">5 000 Ft</span>
+                </div>
+                <div class="supporter-list">
+                    <span class="supporter-badge">Apa, Sándor</span>
+                </div>
+            </div>
+
+            <!-- Gyémánt -->
+            <div class="tier-card tier-10k">
+                <div class="tier-header">
+                    <span id="tier10kTitle">💎 Gyémánt</span>
+                    <span class="tier-amount">10 000 Ft</span>
+                </div>
+                <div class="supporter-list">
+                    <span class="supporter-badge">István, Julianna</span>
+                </div>
+            </div>
+
+            <!-- VIP -->
+            <div class="tier-card tier-20k">
+                <div class="tier-header">
+                    <span id="tier20kTitle">👑 VIP</span>
+                    <span class="tier-amount">20 000 Ft</span>
+                </div>
+                <div class="supporter-list">
+                    <span class="supporter-empty" id="empty20k">Légy te az első!</span>
+                </div>
+            </div>
+
+            <!-- Főpilóta -->
+            <div class="tier-card tier-20kplus">
+                <div class="tier-header">
+                    <span id="tier20kPlusTitle">🚀 Főpilóta</span>
+                    <span class="tier-amount">20 000+ Ft</span>
+                </div>
+                <div class="supporter-list">
+                    <span class="supporter-empty" id="empty20kPlus">Légy te az első!</span>
+                </div>
+            </div>
         </div>
     </div>
 
@@ -514,6 +619,10 @@ function selectLang(langCode, langName, flagName) {
     setHtmlIfExists("storyP3", t.storyP3);
     setTextIfExists("wallOfFameHeading", t.wallOfFameHeading);
     setTextIfExists("wallOfFameSub", t.wallOfFameSub);
+    setTextIfExists("emptyBronze", t.beFirst);
+    setTextIfExists("emptySilver", t.beFirst);
+    setTextIfExists("empty20k", t.beFirst);
+    setTextIfExists("empty20kPlus", t.beFirst);
     setTextIfExists("supportHeading", t.supportHeading);
     setTextIfExists("supportSub", t.supportSub);
     setTextIfExists("localHeading", t.localHeading);
@@ -553,7 +662,8 @@ const translations = {
         storyP2: "Az ehhez vezető út első komoly lépése a <span class='highlight'>PPL (Private Pilot License) kisgépes pilótavizsga</span> megszerzése. Ennek a teljes költsége (üzemanyag, oktatói díj, repült órák, hatósági vizsgák) kb. <strong>4 500 000 Ft</strong>.",
         storyP3: "A 0-ról indulok el, és a YouTube-on az <strong>Airplane Fans</strong> csatornán minden egyes felkészülést, tanulást és mérföldkövet megosztok veletek!",
         wallOfFameHeading: "🌟 Külön Köszönet a Támogatóknak!",
-        wallOfFameSub: "Itt tüntetem fel azokat, akik hozzájárultak a pilótaképzésemhez:",
+        wallOfFameSub: "Itt tüntetem fel rangok szerint azokat, akik hozzájárultak a pilótaképzésemhez:",
+        beFirst: "Légy te az első!",
         supportHeading: "Így támogathatod a pilótaképzésemet",
         supportSub: "Minden támogatás 100%-ban, közvetítői jutalékok nélkül jut el hozzám banki átutalással:",
         localHeading: "🇭🇺 Belföldi Utalás (Ft)",
@@ -579,7 +689,8 @@ const translations = {
         storyP2: "The first major milestone on this journey is obtaining a <span class='highlight'>PPL (Private Pilot License)</span>. The total cost is approx. <strong>11,500 EUR / 4,500,000 HUF</strong>.",
         storyP3: "I am starting from scratch, and I will share every lesson and milestone with you on my YouTube channel <strong>Airplane Fans</strong>!",
         wallOfFameHeading: "🌟 Special Thanks to Supporters!",
-        wallOfFameSub: "Here I list everyone who contributed to my pilot training:",
+        wallOfFameSub: "Here I list everyone by tier who contributed to my pilot training:",
+        beFirst: "Be the first!",
         supportHeading: "How You Can Support My Pilot Training",
         supportSub: "100% of your donation goes directly toward my flight hours without platform fees via bank transfer:",
         localHeading: "🇭🇺 Domestic Transfer (HUF)",
@@ -605,7 +716,8 @@ const translations = {
         storyP2: "Der erste große Schritt ist der Erwerb der <span class='highlight'>PPL</span> für ca. <strong>11.500 EUR / 4.500.000 HUF</strong>.",
         storyP3: "Ich fange bei Null an und teile jeden Meilenstein auf meinem YouTube-Kanal <strong>Airplane Fans</strong>!",
         wallOfFameHeading: "🌟 Herzlichen Dank an die Unterstützer!",
-        wallOfFameSub: "Hier präsentiere ich alle, die zu meiner Ausbildung beigetragen haben:",
+        wallOfFameSub: "Hier präsentiere ich alle nach Stufen, die zu meiner Ausbildung beigetragen haben:",
+        beFirst: "Sei der Erste!",
         supportHeading: "So kannst du meine Pilotenausbildung unterstützen",
         supportSub: "100 % deiner Unterstützung gehen ohne Plattformgebühren per Banküberweisung direkt an mich:",
         localHeading: "🇭🇺 Inlandsüberweisung (HUF)",
@@ -632,6 +744,7 @@ const translations = {
         storyP3: "Je pars de zéro et je partagerai chaque étape avec vous sur ma chaîne YouTube <strong>Airplane Fans</strong> !",
         wallOfFameHeading: "🌟 Un Grand Merci aux Donateurs !",
         wallOfFameSub: "Voici ceux qui ont contribué à ma formation de pilote :",
+        beFirst: "Soyez le premier !",
         supportHeading: "Comment soutenir ma formation de pilote",
         supportSub: "100 % de votre don va directement à mes heures de vol, sans frais, via virement bancaire :",
         localHeading: "🇭🇺 Virement National (HUF)",
@@ -658,6 +771,7 @@ const translations = {
         storyP3: "Parto da zero e condividerò tutto sul mio canale YouTube <strong>Airplane Fans</strong>!",
         wallOfFameHeading: "🌟 Un Ringraziamento Speciale ai Sostenitori!",
         wallOfFameSub: "Qui elenco coloro che hanno contribuito al mio addestramento:",
+        beFirst: "Sii il primo!",
         supportHeading: "Come puoi sostenere il mio addestramento da pilota",
         supportSub: "Il 100% della tua donazione va direttamente alle mie ore di volo tramite bonifico bancario, senza commissioni:",
         localHeading: "🇭🇺 Bonifico Nazionale (HUF)",
@@ -684,6 +798,7 @@ const translations = {
         storyP3: "¡Empiezo desde cero y lo compartiré en mi canal de YouTube <strong>Airplane Fans</strong>!",
         wallOfFameHeading: "🌟 ¡Un Agradecimiento Especial a los Donantes!",
         wallOfFameSub: "Aquí menciono a quienes han apoyado mi entrenamiento:",
+        beFirst: "¡Sé el primero!",
         supportHeading: "Cómo puedes apoyar mi entrenamiento de piloto",
         supportSub: "El 100% de tu donación va directamente a mis horas de vuelo por transferencia bancaria, sin comisiones:",
         localHeading: "🇭🇺 Transferencia Nacional (HUF)",
@@ -710,6 +825,7 @@ const translations = {
         storyP3: "Jag börjar från noll och delar allt på min YouTube-kanal <strong>Airplane Fans</strong>!",
         wallOfFameHeading: "🌟 Ett Stort Tack till Stödjarna!",
         wallOfFameSub: "Här listar jag dem som har bidragit till min pilotutbildning:",
+        beFirst: "Bli den första!",
         supportHeading: "Så kan du stödja min pilotutbildning",
         supportSub: "100 % av ditt bidrag går direkt till mina flygtimmar via banköverföring utan avgifter:",
         localHeading: "🇭🇺 Inhemsk Överföring (HUF)",
@@ -736,6 +852,7 @@ const translations = {
         storyP3: "Jeg starter fra null og deler alt på YouTube-kanalen min <strong>Airplane Fans</strong>!",
         wallOfFameHeading: "🌟 En Stor Takk til Støttespillerne!",
         wallOfFameSub: "Her lister jeg opp de som har bidratt til pilotutdanningen min:",
+        beFirst: "Bli den første!",
         supportHeading: "Hvordan du kan støtte min pilotutdanning",
         supportSub: "100 % av donasjonen din går direkte til flytimene mine via bankoverføring uten gebyrer:",
         localHeading: "🇭🇺 Nasjonal Overføring (HUF)",
@@ -762,6 +879,7 @@ const translations = {
         storyP3: "Zaczynam od zera i dzielę się wszystkim na moim kanale YouTube <strong>Airplane Fans</strong>!",
         wallOfFameHeading: "🌟 Specjalne Podziękowania dla Darczyńców!",
         wallOfFameSub: "Tutaj wymieniam osoby, które wsparły moje szkolenie pilota:",
+        beFirst: "Bądź pierwszy!",
         supportHeading: "Jak możesz wesprzeć moje szkolenie pilota",
         supportSub: "100% Twojej darowizny trafia bezpośrednio na moje godziny lotu przelewem bankowym, bez prowizji:",
         localHeading: "🇭🇺 Przelew Krajowy (HUF)",
@@ -788,6 +906,7 @@ const translations = {
         storyP3: "我从零开始，我将在我的 YouTube 频道 <strong>Airplane Fans</strong> 上与大家分享每一个里程碑！",
         wallOfFameHeading: "🌟 特别感谢支持者！",
         wallOfFameSub: "这里列出所有为我的飞行员培训做出贡献的人：",
+        beFirst: "成为第一位！",
         supportHeading: "如何支持我的飞行员培训",
         supportSub: "通过银行转账，您的捐款100%直接用于我的飞行小时，无平台手续费：",
         localHeading: "🇭🇺 国内转账 (HUF)",
