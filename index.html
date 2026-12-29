@@ -126,6 +126,7 @@
             margin-bottom: 30px;
             box-shadow: 0 10px 30px rgba(0,0,0,0.3);
             border: 1px solid rgba(255,255,255,0.05);
+            overflow-wrap: break-word;
         }
 
         /* Progress Bar */
@@ -162,6 +163,9 @@
         .highlight {
             color: #48cae4;
             font-weight: 600;
+        }
+        .nowrap {
+            white-space: nowrap;
         }
 
         /* Dicsőségfal Rangok */
@@ -308,6 +312,13 @@
             font-size: 0.85rem;
             margin-top: 40px;
         }
+
+        @media (max-width: 600px) {
+            .container { padding: 30px 14px; }
+            h1 { font-size: 1.9rem; }
+            .card { padding: 20px; }
+            .story-text { font-size: 0.98rem; }
+        }
     </style>
 </head>
 <body onload="initLanguageByIp()">
@@ -361,7 +372,7 @@
     <div class="card">
         <div class="progress-title">
             <span id="goalTitle">Cél: PPL Motoros Kisgép Tanfolyam (45 óra + Elmélet)</span>
-            <span>0,78% (35 000 Ft / 4 500 000 Ft)</span>
+            <span class="nowrap">0,78% (35 000 Ft / 4 500 000 Ft)</span>
         </div>
         <div class="progress-bar-bg">
             <div class="progress-bar-fill"></div>
@@ -375,7 +386,7 @@
             Sziasztok! 14 éves vagyok, és a repülés a mindenem. A legnagyobb álmom, hogy egy napon egy <span class="highlight">Airbus A350-es óriásgép</span> pilótafülkéjében ülhessek kereskedelmi pilótaként.
         </p>
         <p class="story-text" id="storyP2">
-            Az ehhez vezető út első komoly lépése a <span class="highlight">PPL (Private Pilot License) kisgépes pilótavizsga</span> megszerzése. Ennek a teljes költsége (üzemanyag, oktatói díj, repült órák, hatósági vizsgák) kb. <strong>4 500 000 Ft</strong>.
+            Az ehhez vezető út első komoly lépése a <span class="highlight">PPL (Private Pilot License) kisgépes pilótavizsga</span> megszerzése. Ennek a teljes költsége (üzemanyag, oktatói díj, repült órák, hatósági vizsgák) kb. <strong class="nowrap">4 500 000 Ft</strong>.
         </p>
         <p class="story-text" id="storyP3">
             A 0-ról indulok el, és a YouTube-on az <strong>Airplane Fans</strong> csatornán minden egyes felkészülést, tanulást és mérföldkövet megosztok veletek!
@@ -392,7 +403,7 @@
             <div class="tier-card tier-bronze">
                 <div class="tier-header">
                     <span id="tierBronzeTitle">🥉 Bronz</span>
-                    <span class="tier-amount">1 000 Ft</span>
+                    <span class="tier-amount nowrap">1 000 Ft</span>
                 </div>
                 <div class="supporter-list">
                     <span class="supporter-empty" id="emptyBronze">Légy te az első!</span>
@@ -403,7 +414,7 @@
             <div class="tier-card tier-silver">
                 <div class="tier-header">
                     <span id="tierSilverTitle">🥈 Ezüst</span>
-                    <span class="tier-amount">2 000 Ft</span>
+                    <span class="tier-amount nowrap">2 000 Ft</span>
                 </div>
                 <div class="supporter-list">
                     <span class="supporter-empty" id="emptySilver">Légy te az első!</span>
@@ -414,7 +425,7 @@
             <div class="tier-card tier-gold">
                 <div class="tier-header">
                     <span id="tierGoldTitle">🥇 Arany</span>
-                    <span class="tier-amount">5 000 Ft</span>
+                    <span class="tier-amount nowrap">5 000 Ft</span>
                 </div>
                 <div class="supporter-list">
                     <span class="supporter-badge">Apa, Sándor, Kriszti</span>
@@ -425,7 +436,7 @@
             <div class="tier-card tier-10k">
                 <div class="tier-header">
                     <span id="tier10kTitle">💎 Gyémánt</span>
-                    <span class="tier-amount">10 000 Ft</span>
+                    <span class="tier-amount nowrap">10 000 Ft</span>
                 </div>
                 <div class="supporter-list">
                     <span class="supporter-badge">István, Julianna</span>
@@ -436,7 +447,7 @@
             <div class="tier-card tier-20k">
                 <div class="tier-header">
                     <span id="tier20kTitle">👑 VIP</span>
-                    <span class="tier-amount">20 000 Ft</span>
+                    <span class="tier-amount nowrap">20 000 Ft</span>
                 </div>
                 <div class="supporter-list">
                     <span class="supporter-empty" id="empty20k">Légy te az első!</span>
@@ -447,7 +458,7 @@
             <div class="tier-card tier-20kplus">
                 <div class="tier-header">
                     <span id="tier20kPlusTitle">🚀 Főpilóta</span>
-                    <span class="tier-amount">20 000+ Ft</span>
+                    <span class="tier-amount nowrap">20 000+ Ft</span>
                 </div>
                 <div class="supporter-list">
                     <span class="supporter-empty" id="empty20kPlus">Légy te az első!</span>
@@ -665,7 +676,7 @@ const translations = {
         goalSub: "Következő mérföldkő: Az elméleti vizsgák és az első repült órák díja.",
         storyHeading: "A Történetem & Az Álmom",
         storyP1: "Sziasztok! 14 éves vagyok, és a repülés a mindenem. A legnagyobb álmom, hogy egy napon egy <span class='highlight'>Airbus A350-es óriásgép</span> pilótafülkéjében ülhessek kereskedelmi pilótaként.",
-        storyP2: "Az ehhez vezető út első komoly lépése a <span class='highlight'>PPL (Private Pilot License) kisgépes pilótavizsga</span> megszerzése. Ennek a teljes költsége (üzemanyag, oktatói díj, repült órák, hatósági vizsgák) kb. <strong>4 500 000 Ft</strong>.",
+        storyP2: "Az ehhez vezető út első komoly lépése a <span class='highlight'>PPL (Private Pilot License) kisgépes pilótavizsga</span> megszerzése. Ennek a teljes költsége (üzemanyag, oktatói díj, repült órák, hatósági vizsgák) kb. <strong class='nowrap'>4 500 000 Ft</strong>.",
         storyP3: "A 0-ról indulok el, és a YouTube-on az <strong>Airplane Fans</strong> csatornán minden egyes felkészülést, tanulást és mérföldkövet megosztok veletek!",
         wallOfFameHeading: "🌟 Külön Köszönet a Támogatóknak!",
         wallOfFameSub: "Itt tüntetem fel rangok szerint azokat, akik hozzájárultak a pilótaképzésemhez:",
@@ -698,7 +709,7 @@ const translations = {
         goalSub: "Next milestone: Theoretical exams and initial flight training fees.",
         storyHeading: "My Story & My Dream",
         storyP1: "Hi everyone! I am 14 years old and aviation is my life. My dream is to sit in the cockpit of an <span class='highlight'>Airbus A350</span> as a commercial airline pilot.",
-        storyP2: "The first major milestone on this journey is obtaining a <span class='highlight'>PPL (Private Pilot License)</span>. The total cost is approx. <strong>11,500 EUR / 4,500,000 HUF</strong>.",
+        storyP2: "The first major milestone on this journey is obtaining a <span class='highlight'>PPL (Private Pilot License)</span>. The total cost is approx. <strong class='nowrap'>11,500 EUR / 4,500,000 HUF</strong>.",
         storyP3: "I am starting from scratch, and I will share every lesson and milestone with you on my YouTube channel <strong>Airplane Fans</strong>!",
         wallOfFameHeading: "🌟 Special Thanks to Supporters!",
         wallOfFameSub: "Here I list everyone by tier who contributed to my pilot training:",
@@ -731,7 +742,7 @@ const translations = {
         goalSub: "Nächster Meilenstein: Theorieprüfungen und die ersten Flugstunden.",
         storyHeading: "Meine Geschichte & Mein Traum",
         storyP1: "Hallo zusammen! Ich bin 14 Jahre alt und die Fliegerei ist mein Leben. Mein Traum ist es, im Cockpit eines <span class='highlight'>Airbus A350</span> zu sitzen.",
-        storyP2: "Der erste große Schritt ist der Erwerb der <span class='highlight'>PPL</span> für ca. <strong>11.500 EUR / 4.500.000 HUF</strong>.",
+        storyP2: "Der erste große Schritt ist der Erwerb der <span class='highlight'>PPL</span> für ca. <strong class='nowrap'>11.500 EUR / 4.500.000 HUF</strong>.",
         storyP3: "Ich fange bei Null an und teile jeden Meilenstein auf meinem YouTube-Kanal <strong>Airplane Fans</strong>!",
         wallOfFameHeading: "🌟 Herzlichen Dank an die Unterstützer!",
         wallOfFameSub: "Hier präsentiere ich alle nach Stufen, die zu meiner Ausbildung beigetragen haben:",
@@ -764,7 +775,7 @@ const translations = {
         goalSub: "Prochaine étape : Examens théoriques et premières heures de vol.",
         storyHeading: "Mon Histoire & Mon Rêve",
         storyP1: "Bonjour à tous ! J'ai 14 ans et l'aviation est toute ma vie. Mon rêve est de m'asseoir dans le cockpit d'un <span class='highlight'>Airbus A350</span>.",
-        storyP2: "La première grande étape est l'obtention de la licence <span class='highlight'>PPL</span> d'environ <strong>4 500 000 HUF</strong>.",
+        storyP2: "La première grande étape est l'obtention de la licence <span class='highlight'>PPL</span> d'environ <strong class='nowrap'>4 500 000 HUF</strong>.",
         storyP3: "Je pars de zéro et je partagerai chaque étape avec vous sur ma chaîne YouTube <strong>Airplane Fans</strong> !",
         wallOfFameHeading: "🌟 Un Grand Merci aux Donateurs !",
         wallOfFameSub: "Voici ceux qui ont contribué à ma formation de pilote :",
@@ -797,7 +808,7 @@ const translations = {
         goalSub: "Prossima tappa: Esami teorici e costo delle prime ore di volo.",
         storyHeading: "La Mia Storia & Il Mio Sogno",
         storyP1: "Ciao a tutti! Ho 14 anni e l'aviazione è la mia vita. Il mio sogno è sedermi nella cabina di pilotaggio di un <span class='highlight'>Airbus A350</span>.",
-        storyP2: "Il primo vero passo è l'ottenimento della licenza <span class='highlight'>PPL</span> di circa <strong>4.500.000 HUF</strong>.",
+        storyP2: "Il primo vero passo è l'ottenimento della licenza <span class='highlight'>PPL</span> di circa <strong class='nowrap'>4.500.000 HUF</strong>.",
         storyP3: "Parto da zero e condividerò tutto sul mio canale YouTube <strong>Airplane Fans</strong>!",
         wallOfFameHeading: "🌟 Un Ringraziamento Speciale ai Sostenitori!",
         wallOfFameSub: "Qui elenco coloro che hanno contribuito al mio addestramento:",
@@ -830,7 +841,7 @@ const translations = {
         goalSub: "Próxima meta: Exámenes teóricos y primeras horas de vuelo.",
         storyHeading: "Mi Historia y Mi Sueño",
         storyP1: "¡Hola a todos! Tengo 14 años y la aviación lo es todo para mí. Mi sueño es sentarme en la cabina de un <span class='highlight'>Airbus A350</span>.",
-        storyP2: "El primer gran paso es obtener la licencia <span class='highlight'>PPL</span> de aprox. <strong>4.500.000 HUF</strong>.",
+        storyP2: "El primer gran paso es obtener la licencia <span class='highlight'>PPL</span> de aprox. <strong class='nowrap'>4.500.000 HUF</strong>.",
         storyP3: "¡Empiezo desde cero y lo compartiré en mi canal de YouTube <strong>Airplane Fans</strong>!",
         wallOfFameHeading: "🌟 ¡Un Agradecimiento Especial a los Donantes!",
         wallOfFameSub: "Aquí menciono a quienes han apoyado mi entrenamiento:",
@@ -863,7 +874,7 @@ const translations = {
         goalSub: "Nästa delmål: Teoretiska prov och avgift för de första flygtimmarna.",
         storyHeading: "Min Historia & Min Dröm",
         storyP1: "Hej allihopa! Jag är 14 år gammal och flyg är mitt allt. Min dröm är att sitta i cockpit på en <span class='highlight'>Airbus A350</span>.",
-        storyP2: "Det första stora steget är att ta ett <span class='highlight'>PPL</span> på ca <strong>4 500 000 HUF</strong>.",
+        storyP2: "Det första stora steget är att ta ett <span class='highlight'>PPL</span> på ca <strong class='nowrap'>4 500 000 HUF</strong>.",
         storyP3: "Jag börjar från noll och delar allt på min YouTube-kanal <strong>Airplane Fans</strong>!",
         wallOfFameHeading: "🌟 Ett Stort Tack till Stödjarna!",
         wallOfFameSub: "Här listar jag dem som har bidragit till min pilotutbildning:",
@@ -896,7 +907,7 @@ const translations = {
         goalSub: "Neste delmål: Teoretiske eksamener og avgifter for de første flytimene.",
         storyHeading: "Min Historie & Min Drøm",
         storyP1: "Hei alle sammen! Jeg er 14 år gammel og flyging er livet mitt. Min drøm er å sitte i cockpiten på en <span class='highlight'>Airbus A350</span>.",
-        storyP2: "Det første store steget er å ta et <span class='highlight'>PPL</span> på ca. <strong>4 500 000 HUF</strong>.",
+        storyP2: "Det første store steget er å ta et <span class='highlight'>PPL</span> på ca <strong class='nowrap'>4 500 000 HUF</strong>.",
         storyP3: "Jeg starter fra null og deler alt på YouTube-kanalen min <strong>Airplane Fans</strong>!",
         wallOfFameHeading: "🌟 En Stor Takk til Støttespillerne!",
         wallOfFameSub: "Her lister jeg opp de som har bidratt til pilotutdanningen min:",
@@ -929,7 +940,7 @@ const translations = {
         goalSub: "Kolejny kamień milowy: Egzaminy teoretyczne i opłaty za pierwsze godziny lotu.",
         storyHeading: "Moja historia i marzenie",
         storyP1: "Cześć wszystkim! Mam 14 lat, a awiacja to moje życie. Moim marzeniem jest usiąść w kokpicie <span class='highlight'>Airbusa A350</span>.",
-        storyP2: "Pierwszym wielkim krokiem jest uzyskanie licencji <span class='highlight'>PPL</span> o koszcie ok. <strong>4 500 000 HUF</strong>.",
+        storyP2: "Pierwszym wielkim krokiem jest uzyskanie licencji <span class='highlight'>PPL</span> o koszcie ok. <strong class='nowrap'>4 500 000 HUF</strong>.",
         storyP3: "Zaczynam od zera i dzielę się wszystkim na moim kanale YouTube <strong>Airplane Fans</strong>!",
         wallOfFameHeading: "🌟 Specjalne Podziękowania dla Darczyńców!",
         wallOfFameSub: "Tutaj wymieniam osoby, które wsparły moje szkolenie pilota:",
@@ -962,7 +973,7 @@ const translations = {
         goalSub: "下一个里程碑：理论考试和初步飞行训练费用。",
         storyHeading: "我的故事与梦想",
         storyP1: "大家好！我今年14岁，航空是我的生命。我最大的梦想是坐在<span class='highlight'>空中客车 A350</span> 的驾驶舱里。",
-        storyP2: "这条道路上的第一个重大里程碑是获得 <span class='highlight'>PPL</span>，总费用约为 <strong>4,500,000 福林</strong>。",
+        storyP2: "这条道路上的第一个重大里程碑是获得 <span class='highlight'>PPL</span>，总费用约为 <strong class='nowrap'>4,500,000 福林</strong>。",
         storyP3: "我从零开始，我将在我的 YouTube 频道 <strong>Airplane Fans</strong> 上与大家分享每一个里程碑！",
         wallOfFameHeading: "🌟 特别感谢支持者！",
         wallOfFameSub: "这里列出所有为我的飞行员培训做出贡献的人：",
